@@ -5,9 +5,12 @@ type: software
 authors:
   - family-names: Zanganeh
     given-names: Arash
+    orcid: "https://orcid.org/0009-0002-7171-7319"
     affiliation: University of Tehran
     website: https://github.com/arash-zanganeh
 version: "0.1.0"
+date-released: "2026-12-25"
+url: "https://arash-zanganeh.github.io/setwalk/"
 repository-code: "https://github.com/arash-zanganeh/setwalk"
 keywords:
   - computer architecture
