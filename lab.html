@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setwalk · آزمایش حافظهٔ نهان</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#e2eef2;background:#091622;font:16px/1.9 Tahoma,Arial,sans-serif}main{max-width:980px;margin:auto;padding:21px}header,.row,.foot,nav{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between}header{font:600 14px monospace;letter-spacing:1.5px}h1{font-size:clamp(23px,4vw,36px);line-height:1.5;margin:20px 0 6px}p{margin:6px 0 14px}small,.hint{color:#a7c3d8}button,select{font:inherit;background:#183345;color:#eefaff;border-radius:10px;border:1px solid #335569;padding:5px 13px;cursor:pointer}button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #fff}button.active,b,.accent{color:#62efd0}button.active{border-color:#68f2c9;background:#123d3c}section,aside{background:#102538;border:1px solid #24415b;border-radius:19px;padding:20px;margin-top:16px}.control{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.control label{flex:1;min-width:165px}input{width:100%;accent-color:#69e8cd}#map{display:grid;grid-template-columns:repeat(16,1fr);gap:5px;margin:12px 0;direction:ltr}.cell{display:flex;flex-direction:column;text-align:center;align-items:center;background:#172e43;border:1px solid #1f3a4e;border-radius:6px;font:11px/1.4 monospace;color:#8daac4;padding:3px 0}.cell span{font-size:16px;color:#7794a7}.cell.ok{background:#16504f}.ok span,.ok{color:#7cffdc}.cell.bad{background:#693a38}.bad span,.bad{color:#ffb397}h2{font-size:19px;margin:0}output{color:#75eed3;font:bold 20px monospace}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}.stats div{padding:9px 14px;background:#0b1c2a;border-radius:10px;font-size:14px}.stats strong{font:700 clamp(19px,4vw,30px) monospace;display:block}#why{border-inline-start:3px solid #f6b591;padding-inline-start:12px;margin:15px 0}#trace{font:15px/1.7 monospace;overflow-wrap:anywhere;color:#90b8d5}summary{cursor:pointer;color:#76e3d5}footer{margin:20px 0;font:13px/1.8 monospace;color:#9ebacd}.bar{height:9px;overflow:hidden;border-radius:6px;background:#23786c;margin-bottom:10px}.bar i{display:block;height:100%;background:#ffab8b}table{width:100%;text-align:center;font:14px/1.8 monospace}td,th{border-bottom:1px solid #24415b}th{font-family:Tahoma,Arial,sans-serif}#quiz{color:#fbd4b0}@media(max-width:620px){main{padding:13px}#map{grid-template-columns:repeat(8,1fr)}section,aside{padding:13px}.stats div{padding:8px;font-size:12px}.row{gap:4px}button{padding:5px 10px}}
+footer a{color:#8ce5dc}#trace{overflow-wrap:anywhere}select{max-width:100%} @media(max-width:500px){table{font-size:13px}th,td{padding:4px}main{padding:12px}}
+</style>
+<main><header dir="ltr"><span>SETWALK <span class="accent">/</span> 01</span><button id="lang">English</button></header>
+<h1 data-en="When one more line helps or hurts">چه وقت ۶۴ بایت اضافه به ضرر ماست؟</h1>
+<p class="hint" data-en="Read the first byte of every row in order, 128 times. The gap between row starts changes where those lines compete.">از هر سطر فقط بایت اول را می‌خوانیم و همین مسیر را ۱۲۸ بار تکرار می‌کنیم. فاصلهٔ ابتدای سطرها تعیین می‌کند داده‌ها کجا برای جا گرفتن رقابت کنند.</p>
+<section><nav class="row"><h2 data-en="1 · Pick the row stride in bytes">۱ · فاصلهٔ شروع سطرها را انتخاب کن</h2><div dir="ltr"><button data-step="63">4032</button> <button class="active" data-step="64">4096</button> <button data-step="65">4160</button></div></nav>
+<div class="control"><label><span data-en="Rows">تعداد سطر</span> <output id="nr"></output><input id="n" type="range" min="2" max="40" value="9" dir="ltr"></label><label><span data-en="Stride (bytes)">فاصله به بایت</span> <output id="stride"></output><input id="d" type="range" min="1" max="128" value="64" dir="ltr"></label><label><span data-en="Lines per set">ظرفیت هر مجموعه</span> <select id="w"><option>1</option><option>2</option><option>4</option><option selected>8</option><option>12</option><option>16</option></select></label></div>
+<div class="stats"><div><span data-en="Sets used">مجموعهٔ درگیر</span><strong id="used"></strong></div><div><span data-en="Misses">تعداد عدم اصابت</span><strong class="bad" id="miss"></strong></div><div><span data-en="Hits">دسترسی موفق</span><strong class="ok" id="hit"></strong></div></div>
+<div id="why" aria-live="polite"></div><div class="bar" dir="ltr"><i id="pct"></i></div>
+<div class="row"><small data-en="Top = set number · bottom = competing lines">بالا شمارهٔ مجموعه و پایین تعداد خطوط متقاضی است</small><small data-en="Peach = over capacity">رنگ هلویی یعنی بیش از ظرفیت</small></div>
+<div id="map"></div>
+<details><summary data-en="Exact set sequence and formula">مسیر دقیق سطرها و رابطهٔ محاسبه</summary><p dir="ltr" id="trace"></p><p data-en="Set = floor(address / 64) mod 64. Every group fits or evicts its oldest line on each revisit. With true LRU, a group that overflows has no hits in this cyclic trace.">شمارهٔ خط از تقسیم صحیح نشانی بر ۶۴ و شمارهٔ مجموعه از باقیماندهٔ تقسیم شمارهٔ خط بر ۶۴ به دست می‌آید. در این گردش تکراری، اگر ظرفیت یک مجموعه کم باشد، هر بار خط مورد نیاز پیش از بازگشت از آن بیرون رفته است.</p></details>
+</section>
+<aside><h2 data-en="2 · Predict before you drag">۲ · پیش‌بینی کن، بعد امتحان کن</h2>
+<p data-en="At 4096 bytes with eight ways, what happens when you go from 9 to 8 rows?">با فاصلهٔ ۴۰۹۶ بایت و ظرفیت هشت خط، اگر از ۹ سطر به ۸ سطر برگردیم، چند بار دسترسی به کش به عدم اصابت می‌انجامد؟</p>
+<button id="answer" data-en="Test 8 rows">آزمایش با ۸ سطر</button> <button id="reset" data-en="Reset">بازنشانی</button><div id="quiz"></div></aside>
+<aside><h2 data-en="3 · Compare a real timing probe">۳ · با زمان‌سنجی واقعی مقایسه کن</h2><p data-en="Pointer chase on one hosted system · 24 trials per cell · median nanoseconds per load. The recorded values stay fixed as you move the sliders.">پیمایش پیوندی روی یک میزبان، ۲۴ تکرار برای هر خانه. اعداد جدول میانهٔ نانوثانیه برای هر خواندن هستند. این اندازه‌گیری‌ها با تغییر نوارهای بالا عوض نمی‌شوند.</p>
+<table dir="ltr"><tr><th data-en="Rows">سطر</th><th>4032 B</th><th>4096 B</th><th>4160 B</th></tr>
+<tr><td>9</td><td>1.872</td><td>1.830</td><td>1.816</td></tr><tr><td>12</td><td>1.900</td><td>1.857</td><td>1.913</td></tr><tr><td>13</td><td>1.823</td><td class="bad">6.209</td><td>1.826</td></tr><tr><td>17</td><td>1.863</td><td class="bad">6.386</td><td>1.890</td></tr></table>
+<p data-en="The separation appears at 13 rows on this host. Try 12 ways in the model. The match is a hypothesis to test with counters and a second machine.">در این میزبان اختلاف واضح از ۱۳ سطر دیده می‌شود. در مدل بالا ظرفیت ۱۲ را امتحان کن. این هم‌خوانی فرضیه‌ای برای آزمودن با شمارنده‌های سخت‌افزاری و یک ماشین دیگر است.</p></aside>
+<footer dir="ltr">64 sets × W ways × 64 B · cold start · true LRU · no prefetch · v0.1.0<br>Setwalk · Maintained by <a href="https://github.com/arash-zanganeh">Arash Zanganeh</a><br><a href="index.html">Interactive study</a> · <a href="https://github.com/arash-zanganeh/setwalk">GitHub repository</a></footer></main>
+<script>
+const el=id=>document.getElementById(id);
+let en=false;
+document.querySelectorAll('[data-en]').forEach(x=>x.dataset.fa=x.textContent);
+function draw(){
+ const n=+el('n').value,w=+el('w').value,d=+el('d').value;
+ let c=Array(64).fill(0),seq=[];
+ for(let i=0;i<n;i++){let b=i*d%64;c[b]++;seq.push(b)}
+ const over=c.reduce((a,b)=>a+(b>w?b:0),0), m=n+127*over;
+ const vals={used:c.filter(x=>x).length,miss:m,hit:128*n-m,nr:n,stride:d*64,trace:seq.join(" → ")};
+ Object.entries(vals).forEach(([k,v])=>el(k).textContent=v);
+ el('pct').style.width=m/(128*n)*100+"%";
+ el('map').innerHTML=c.map((v,i)=>'<div class="cell '+(v>w?'bad':v?'ok':'')+'">'+i+'<span>'+ (v||'·')+'</span></div>').join("");
+ el('why').textContent=en? n+" cold misses. Every later pass misses on "+over+" of "+n+" lines.":'دور اول '+n+' عدم اصابت اجباری دارد. از دور دوم، در هر دور '+over+' خط از '+n+' خط پیدا نمی‌شود.';
+ document.querySelectorAll('[data-step]').forEach(x=>{x.classList.toggle('active',+x.dataset.step===d);x.setAttribute("aria-pressed",+x.dataset.step===d)});
+ el('quiz').textContent="";
+}
+function preset(n){el('n').value=n;el('d').value=64;el('w').value=8;draw()}
+el('lang').onclick=()=>{en=!en;document.documentElement.dir=en?'ltr':'rtl';document.documentElement.lang=en?'en':'fa';document.querySelectorAll('[data-en]').forEach(x=>x.textContent=x.dataset[en?'en':'fa']);el('lang').textContent=en?'فارسی':'English';draw()};
+document.querySelectorAll('input,select').forEach(x=>x.oninput=draw);
+document.querySelectorAll('[data-step]').forEach(x=>x.onclick=()=>{el('d').value=x.dataset.step;draw()});
+el('reset').onclick=()=>preset(9);
+el('answer').onclick=()=>{preset(8);el('quiz').textContent=en?'Eight cold misses. The next 1,016 accesses hit.':'هشت عدم اصابت اجباری در دور اول و ۱۰۱۶ دسترسی موفق پس از آن.'};
+draw()
+</script></html>

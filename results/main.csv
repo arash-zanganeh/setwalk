@@ -1,0 +1,4 @@
+rows,stride_B,passes,sets,ways,line_B,accesses,hits,cold,conflict,capacity,misses,period,visited,overloaded_lines,predicted
+9,4032,128,64,8,64,1152,1143,9,0,0,9,64,9,0,9
+9,4096,128,64,8,64,1152,0,9,1143,0,1152,1,1,9,1152
+9,4160,128,64,8,64,1152,1143,9,0,0,9,64,9,0,9

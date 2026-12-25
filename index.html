@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Arash Zanganeh | Setwalk · A cache experiment</title>
+<meta name="description" content="Arash Zanganeh studies how three row strides affect a simple cache model.">
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142e38;background:#f6f6f1;font:16px/1.53 Arial,Helvetica,sans-serif}main{max-width:1070px;margin:auto;padding:0 28px 32px}header,.row,.credit,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding:21px 0;border-bottom:1px solid #c5d0ce}header b{font-size:19px;letter-spacing:-.4px}.badge,small,.mono,label{font:600 12px/1.5 ui-monospace,Consolas,monospace;letter-spacing:.06em;text-transform:uppercase}.badge{color:#00604f}.avatar{display:inline-grid;place-items:center;width:39px;height:39px;background:#10473f;color:#e3fcdb;border-radius:10px;font:700 14px monospace} .hero{padding:38px 0 23px}.hero p{margin:13px 0 0;max-width:750px;color:#425965;font-size:17px}h1{font:500 clamp(34px,5.1vw,60px)/1.07 Georgia,serif;letter-spacing:-.035em;margin:10px 0}h1 em{color:#066959}h2{font-size:22px;letter-spacing:-.6px;line-height:1.3;margin:8px 0 11px}p{margin:9px 0}.panel{background:#102e36;color:#f8fffb;border-radius:20px;padding:24px}.panel small{color:#bedbd9}.panel p{color:#c3dad9}.controls{justify-content:flex-start;gap:23px;margin:14px 0 19px}label{color:#cbe3df;display:flex;flex-direction:column;gap:6px}.control{display:flex;gap:4px}button,select{cursor:pointer;background:#20434a;color:#fff;border:1px solid #507177;padding:9px 14px;font:600 15px monospace;border-radius:8px;min-height:42px}
+button[aria-pressed=true],button:hover{color:#002c28;background:#b9f1ca;border-color:#b9f1ca}button:focus-visible,select:focus-visible{outline:3px solid #edc984} .stat{font:500 clamp(30px,5vw,47px)/1.1 Georgia,serif}.stat span{font:400 16px Arial;color:#b1ccce} .grid{display:grid;grid-template-columns:repeat(16,1fr);margin:14px 0 12px;gap:4px}.cell{text-align:center;background:#23464f;border-radius:5px;padding:6px 0;font:600 14px monospace;color:#99b2b5}.cell i{display:block;font:normal 11px monospace;opacity:.8;margin-bottom:5px}.on{background:#b9f1ca;color:#0c4239}.hot{background:#ffbb99;color:#552716}
+#why{font-size:16px;color:#f4fffe;max-width:810px}.scale{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:#c3dad9}.scale b{color:#b9f1ca}.scale strong{color:#ffbb99}.compare{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0 22px}.tile{background:#fff;border:1px solid #d5dfdc;padding:15px;border-radius:12px}.tile b{font:600 24px/1.55 Georgia,serif}.tile small{color:#526a6f}.tile.sel{border:2px solid #146a59;padding:14px}.bar{height:6px;background:#e6eeed;border-radius:4px;margin:8px 0}.bar div{height:100%;background:#167265;border-radius:4px;min-width:2px}.bar div.high{background:#c25424}.two{display:grid;grid-template-columns:1fr 1fr;gap:28px}.two section{border-top:1px solid #b4c6c6;padding-top:16px}code{font:500 14px/1.7 monospace;overflow-wrap:anywhere}table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;text-align:right;font-size:14px}td,th{border-bottom:1px solid #d6dfdd;padding:7px 4px}th:first-child,td:first-child{text-align:left}details{margin:17px 0}summary{cursor:pointer;font-weight:bold;color:#086854}footer{margin-top:24px;border-top:1px solid #b9c9c7;padding-top:18px;color:#486168;font-size:14px}a{color:#086854} .cap{font-size:14px;color:#486168} #trace{color:#b9f1ca}
+@media(max-width:670px){main{padding:0 14px 24px}.hero{padding:23px 0 18px}.panel{padding:16px}.controls{gap:12px}.grid{grid-template-columns:repeat(8,1fr)}.two{grid-template-columns:1fr;gap:18px}.tile{padding:9px}.tile.sel{padding:8px}.tile b{font-size:19px}.tile small{font-size:11px;letter-spacing:0}.compare{gap:5px}header{font-size:13px}.cell{font-size:13px}.cell i{margin-bottom:3px}.scale{gap:9px}button,select{padding:8px 11px}.row .stat{font-size:33px}}
+header .row>div {flex:1;min-width:160px} #trace{overflow-wrap:anywhere} .control{flex-wrap:wrap} @media(max-width:390px){.tile{padding:7px}.tile.sel{padding:6px}.tile b{display:block}.tile .cap{font-size:12px}.panel{padding:12px}button{padding:7px 8px}}
+</style></head>
+<body><main>
+<header><div class="row"><span class="avatar">AZ</span><div><b>Arash Zanganeh</b><div class="cap">M.Sc. student in Computer Engineering · University of Tehran</div></div></div><div class="badge">Computer architecture / Study 01</div></header>
+<div class="hero"><small class="badge">Setwalk &nbsp; / &nbsp; Interactive cache experiment</small>
+<h1>Can 64 extra bytes <em>hurt</em> locality?</h1>
+<p>Read the first byte of each row in order. Make 128 passes in total. The gap between rows changes which cache lines compete. Try 4,032, 4,096 and 4,160 bytes in that order.</p></div>
+<noscript>This experiment requires JavaScript. For 9 rows and 8 ways, the modeled miss counts are 9, 1,152 and 9 respectively.</noscript>
+<section class="panel">
+<div class="row"><small>01 &nbsp; / &nbsp; Change the layout</small><small>64 sets &nbsp; · &nbsp; 64 B lines &nbsp; · &nbsp; True LRU</small></div>
+<div class="controls"><div><small>Row stride · bytes</small><div class="control" role="group" aria-label="Row stride in bytes" style="margin-top:6px"><button data-s="4032">4,032</button><button data-s="4096" aria-pressed="true">4,096</button><button data-s="4160">4,160</button></div></div>
+<label>Rows<select id="rows"><option>8</option><option selected>9</option><option>10</option><option>12</option><option>13</option><option>16</option><option>17</option></select></label>
+<label>Ways per set<select id="ways"><option>4</option><option selected>8</option><option>12</option><option>16</option></select></label></div>
+<div class="row" aria-live="polite"><div><small>Model misses</small><div class="stat" id="miss"></div></div><div><small>Sets used</small><div class="stat" id="count"></div></div><div><small>Miss rate</small><div class="stat" id="rate"></div></div></div>
+<div id="cells" class="grid" aria-hidden="true"></div>
+<div class="scale"><span>Set ID above · distinct lines below</span><b>Fits</b><strong>Over capacity</strong></div>
+<p id="why"></p><code id="trace"></code></section>
+<div class="compare" id="comparison"></div>
+<div class="two"><section><small class="badge">02 &nbsp; / &nbsp; Mechanism</small><h2>Why do nine lines compete for one set?</h2>
+<p>At 4,096 bytes, each step is 64 lines. Taking the remainder modulo 64 maps every row to set 0. With eight ways, the ninth line evicts the first. On the next pass, fetching that first line evicts the second. The cycle repeats.</p>
+<p>At 4,160 bytes the step is 65 lines, so consecutive rows move forward by one set. At 4,032 bytes they move back by one.</p>
+<details><summary>Inspect the model and its limits</summary><p>Cold cache, line-aligned base at block zero, no prefetch or other traffic. Each pass visits each row exactly once in ascending order. Each set keeps its own least-recently-used list.</p><code>block = row × stride_bytes / 64<br>set = block mod 64</code><p>The grid counts the distinct lines that map to each set over one pass. Each set can hold at most the selected number of ways at once. Try eight rows at 4,096 bytes. Can you explain which misses remain?</p></details></section>
+<section><small class="badge">03 &nbsp; / &nbsp; Evidence</small><h2>What did the timing probe show?</h2>
+<p>This separate warm pointer chase measured median nanoseconds per load on one hosted system. The table stays fixed as you change the model.</p>
+<table><thead><tr><th>Rows</th><th>4,032 B</th><th>4,096 B</th><th>4,160 B</th></tr></thead><tbody><tr><td>9</td><td>1.872</td><td>1.830</td><td>1.816</td></tr><tr><td>12</td><td>1.900</td><td>1.857</td><td>1.913</td></tr><tr><td>13</td><td>1.823</td><td><b>6.209</b></td><td>1.826</td></tr></tbody></table>
+<p class="cap">Source · Setwalk v0.1.0, results/host.csv, 24 trials per cell. No hardware counters. The timing gap at 13 rows alone cannot establish the cache geometry or the cause of the delay.</p>
+<p><b>Replication question</b> &nbsp; What changes on a second machine if the access order is held fixed and the stride changes?</p></section></div>
+<footer><div class="credit"><b>Setwalk · Maintained by <a href="https://github.com/arash-zanganeh">Arash Zanganeh</a></b><span><a href="lab.html">Extended lab · <span lang="fa" dir="rtl">آزمایشگاه فارسی</span></a> &nbsp;·&nbsp; <a href="https://github.com/arash-zanganeh/setwalk">GitHub repository</a></span></div>
+<details><summary>Reproduce the reference counts</summary><p>In the Setwalk source directory, run this command with Python 3.10 or later.</p><code>python3 setwalk.py --rows 9 --stride 4032 4096 4160 --csv</code><p>The three runs should produce 9, 1,152 and 9 misses, respectively. The browser and Python versions simulate the same trace independently.</p></details></footer></main>
+<script>
+const $=s=>document.getElementById(s),fmt=n=>n.toLocaleString('en-US');let stride=4096;
+function simulate(n,s,w){
+ let banks=Array.from({length:64},()=>[]), counts=Array(64).fill(0), seq=[],misses=0;
+ for(let r=0;r<n;r++){let k=r*s/64%64;seq.push(k);counts[k]++}
+ for(let p=0;p<128;p++)for(let r=0;r<n;r++){let b=banks[seq[r]],i=b.indexOf(r);if(i<0){misses++;if(b.length===w)b.shift()}else b.splice(i,1);b.push(r)}
+ return {counts,seq,misses,used:counts.filter(Boolean).length};
+}
+function draw(){
+ let n=+$('rows').value,w=+$('ways').value,d=simulate(n,stride,w),m=d.misses;
+ document.querySelectorAll('button[data-s]').forEach(x=>x.setAttribute('aria-pressed',String(+x.dataset.s===stride)));
+ $('miss').innerHTML=fmt(m)+' <span>/ '+fmt(n*128)+'</span>';$('rate').textContent=(100*m/(n*128)).toFixed(2)+'%';$('count').innerHTML=d.used+' <span>/ 64</span>';
+ $('cells').innerHTML=d.counts.map((v,k)=>'<div class="cell '+(v>w?'hot':v?'on':'')+'"><i>'+k+'</i>'+v+'</div>').join('');
+ $('trace').textContent='Set order · '+d.seq.join(' → ');
+ $('why').textContent=d.used===1?n+' lines request set 0. '+(n>w?'With only '+w+' ways, every access misses in this cyclic walk.':'All fit. Only the first pass misses.'):'Each row maps to a different set. Only the first pass misses.';
+ $('comparison').innerHTML=[4032,4096,4160].map(x=>{let v=simulate(n,x,w).misses;return '<div class="tile '+(x===stride?'sel':'')+'"><small>'+fmt(x)+' B</small><div class="bar"><div style="width:'+100*v/(128*n)+'%" class="'+(v>n?'high':'')+'"></div></div><b>'+fmt(v)+'</b> <span class="cap">misses</span></div>'}).join('')
+}
+document.querySelectorAll('button[data-s]').forEach(x=>x.onclick=()=>{stride=+x.dataset.s;draw()});$('rows').onchange=$('ways').onchange=draw;draw();
+</script></body></html>
