@@ -1,5 +1,7 @@
 # Setwalk
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25624492.svg)](https://doi.org/10.5281/zenodo.25624492)
+
 [Try the demo](https://arash-zanganeh.github.io/setwalk/) · [English and Persian lab](https://arash-zanganeh.github.io/setwalk/lab.html) · [Cite Setwalk](#cite-setwalk) · [MIT license](LICENSE)
 
 **Can adding 64 bytes to a row make a cache perform worse?** With nine rows in an eight-way cache, increasing the stride from 4,032 to 4,096 bytes raises the simulated miss count from 9 to 1,152. Adding another 64 bytes brings it back to 9.
