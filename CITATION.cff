@@ -2,6 +2,8 @@ cff-version: 1.2.0
 message: "If you use this cache experiment in a course or study, please cite this version of Setwalk."
 title: "Setwalk — Row strides and cache conflicts"
 type: software
+license: MIT
+doi: "10.5281/zenodo.25624492"
 authors:
   - family-names: Zanganeh
     given-names: Arash
@@ -17,3 +19,5 @@ keywords:
   - cache simulation
   - memory access patterns
   - set associativity
+  - cache conflicts
+  - computer architecture education

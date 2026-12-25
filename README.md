@@ -1,8 +1,10 @@
 # Setwalk
 
+[Try the demo](https://arash-zanganeh.github.io/setwalk/) · [English and Persian lab](https://arash-zanganeh.github.io/setwalk/lab.html) · [Cite Setwalk](#cite-setwalk) · [MIT license](LICENSE)
+
 **Can adding 64 bytes to a row make a cache perform worse?** With nine rows in an eight-way cache, increasing the stride from 4,032 to 4,096 bytes raises the simulated miss count from 9 to 1,152. Adding another 64 bytes brings it back to 9.
 
-[Arash Zanganeh](https://github.com/arash-zanganeh) · Project maintainer · M.Sc. student in Computer Engineering, University of Tehran
+[Arash Zanganeh](https://github.com/arash-zanganeh) · Project maintainer · M.Sc. student in Computer Engineering, University of Tehran · [ORCID](https://orcid.org/0009-0002-7171-7319)
 
 ## Try the experiment
 
@@ -73,11 +75,21 @@ Median ns per dependent load. At 13 rows the interquartile intervals were 5.691�
 2. On another CPU record compiler options, core, line size, reported cache geometry and raw samples. Use allowed hardware counters when possible.
 3. Try a shuffled, fixed-seed pointer order against the cyclic ring, hold row count constant, report any contradictions. Do not mix the two datasets.
 
-## Scope and citation
+Have you tried Setwalk on another processor? [Share a replication report](https://github.com/arash-zanganeh/setwalk/issues) with the CPU model, compiler flags, row counts, strides and median times per load. Results that differ from the examples are particularly useful. Please omit hostnames and personal information.
+
+## Cite Setwalk
 
 Setwalk v0.1.0 is an educational study of stride conflicts, padding, LRU replacement and pointer chasing. The measured timings come from a single hosted system. Independent hardware replication and external review remain open.
 
-Use [CITATION.cff](CITATION.cff) for citation details. The project is maintained by [Arash Zanganeh](https://github.com/arash-zanganeh) at [arash-zanganeh/setwalk](https://github.com/arash-zanganeh/setwalk).
+If you use Setwalk in a course, paper or experiment, please cite the version you used.
+
+> Zanganeh, A. (2026). *Setwalk — Row strides and cache conflicts* (Version 0.1.0) [Computer software]. Zenodo. [https://doi.org/10.5281/zenodo.25624492](https://doi.org/10.5281/zenodo.25624492)
+
+[Citation metadata](CITATION.cff) · [Source repository](https://github.com/arash-zanganeh/setwalk)
+
+### License
+
+Copyright (c) 2026 Arash Zanganeh. Released under the [MIT License](LICENSE).
 
 ### Further reading
 
@@ -92,4 +104,3 @@ python3 summarize.py < results/repeat.csv
 ```
 
 To verify the original file contents on Linux, run `sha256sum -c SHA256SUMS` from the project directory.
-
